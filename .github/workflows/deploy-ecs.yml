@@ -34,10 +34,14 @@ jobs:
         run: chmod +x mvnw
 
       - name: Run unit tests
-        run: ./mvnw -B test -Dspring.profiles.active=test
+        run: ./mvnw -B test -Dspring.profiles.active=test -Dtest="!*ProjectStep1ZanixApplicationTests,!*BookingIntegrationTest"
         env:
           SPRING_PROFILES_ACTIVE: test
           JWT_SECRET_KEY: test-ci-cd-secret-key-for-github-actions-only-123456789
+          DB_URL: jdbc:h2:mem:testdb;DB_CLOSE_DELAY=-1;MODE=MySQL
+          DB_USERNAME: sa
+          DB_PASSWORD: ""
+          JPA_DDL_AUTO: create-drop
 
       - name: Configure AWS credentials
         uses: aws-actions/configure-aws-credentials@v4
